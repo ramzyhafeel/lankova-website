@@ -22,6 +22,8 @@ export const site = {
   facebookUrl: "https://www.facebook.com/share/14vfAiRBfxC/",
   instagramUrl: "https://instagram.com/lankova.lk?mdxt=amx3YmdqcmN2NXJr",
   tripAdvisorUrl: "https://www.tripadvisor.com/Attraction_Review-g297897-d34760321-Reviews-Lankova_Travel_Tours-Negombo_Western_Province.html",
+  googleReviewsUrl: "https://maps.app.goo.gl/KkcEEe3be54WVBWM8",
+  googleWriteReviewUrl: "https://maps.google.com/?cid=18138419170599950775",
 };
 
 export const navLinks = [

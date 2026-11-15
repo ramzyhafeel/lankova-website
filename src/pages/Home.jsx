@@ -15,13 +15,14 @@ import {
   Calendar,
   Star,
   Users,
+  ExternalLink,
 } from 'lucide-react';
 import { Hero } from '../components/home/Hero';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { PackageCard } from '../components/ui/PackageCard';
 import { TravelStylePricing } from '../components/ui/TravelStylePricing';
 import { VehicleCard } from '../components/ui/VehicleCard';
-import { ReviewCard } from '../components/ui/ReviewCard';
+import { ReviewCard, GoogleIcon } from '../components/ui/ReviewCard';
 import { FAQAccordion } from '../components/ui/FAQAccordion';
 import { Reveal } from '../components/ui/Reveal';
 import { JourneyLine } from '../components/ui/JourneyLine';
@@ -30,6 +31,7 @@ import { vehicles } from '../data/vehicles';
 import { reviews } from '../data/reviews';
 import { destinations, faqs } from '../data/destinations';
 import { hotelTiers } from '../data/hotels';
+import { site } from '../data/site';
 import { createWhatsAppLink, whatsappMessages } from '../lib/whatsapp';
 
 // Why Choose Lankova (6 verified features)
@@ -559,14 +561,21 @@ export function Home() {
       <section className="py-16 sm:py-24 bg-white border-t border-forest-800/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <SectionHeader
-              eyebrow="Guest Testimonials"
-              title="Stories from International Travelers"
-              subtitle="Read verified reviews from guests who explored the wonders of Sri Lanka with Lankova."
-            />
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-900/5 border border-forest-800/10 text-forest-900 text-xs font-semibold mb-3">
+                <GoogleIcon className="w-4 h-4" />
+                <span>Verified 5.0 Star Google Reviews</span>
+              </div>
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-forest-950">
+                Stories from International Travelers
+              </h2>
+              <p className="mt-3 text-xs sm:text-sm text-forest-950/70 leading-relaxed">
+                Read real experiences from travelers who explored the wonders of Sri Lanka with Mr. Sumeth and the Lankova team.
+              </p>
+            </div>
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {reviews.slice(0, 3).map((rev, i) => (
               <Reveal key={rev.id || i} delay={i * 80}>
                 <ReviewCard review={rev} />
@@ -574,12 +583,34 @@ export function Home() {
             ))}
           </div>
 
-          <div className="mt-10 text-center flex flex-wrap justify-center items-center gap-4 sm:gap-6">
+          <div className="mt-12 text-center flex flex-wrap justify-center items-center gap-4 sm:gap-6">
+            <a
+              href={site.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-forest-900 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-forest-800 transition-all shadow-sm"
+            >
+              <GoogleIcon className="w-4 h-4" />
+              <span>See Reviews on Google</span>
+              <ExternalLink size={12} />
+            </a>
+
+            <a
+              href={site.googleWriteReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-forest-800/20 bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-forest-900 hover:bg-forest-50 transition-all shadow-sm"
+            >
+              <Star size={14} className="text-gold-500 fill-gold-500" />
+              <span>Write a Review</span>
+              <ExternalLink size={12} />
+            </a>
+
             <Link
               to="/reviews"
               className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-forest-900 hover:text-gold-600 transition-colors"
             >
-              <span>Read More Traveler Reviews</span>
+              <span>Read Full Reviews</span>
               <ArrowRight size={14} />
             </Link>
 
@@ -590,7 +621,7 @@ export function Home() {
               className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold-600 hover:text-gold-700 transition-colors"
             >
               <Users size={14} className="text-gold-500" />
-              <span>See Real Guest Photos on Tour</span>
+              <span>See Real Guest Photos</span>
               <ArrowRight size={14} />
             </Link>
           </div>
