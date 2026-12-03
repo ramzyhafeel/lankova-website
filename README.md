@@ -1,16 +1,46 @@
-# React + Vite
+# Lankova Travel & Tours
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 + Vite site for Lankova. The production build generates static HTML for every public route, then React hydrates the controls in the browser.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Run `npm install` once. Then run `npm start` to build and serve the optimized site at **http://localhost:5173/**. Use this URL for Lighthouse. Restart this command after source changes to refresh the preview.
 
-## React Compiler
+For editing with hot reload, run `npm run dev` in a separate terminal and open **http://localhost:5174/**. Both servers can run together.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## Build and check
 
-## Expanding the ESLint configuration
+```sh
+npm run build
+npm run check:build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The build outputs 42 current routes, page-specific metadata, structured data, a sitemap, and a noindex 404 page. New routes in the SEO/data configuration are included automatically.
+
+`dist/` is the deployable static site. Vercel uses `cleanUrls` to serve the generated .html files at the existing extensionless URLs. Missing URLs use the generated 404 page. No server runtime is required.
+
+## Repeat the audit
+
+With the production preview running in a separate terminal:
+
+```sh
+npx --yes lighthouse@13.6.0 http://localhost:5173/ --only-categories=performance,seo,accessibility,best-practices --output=json --output=html --output-path=.cache/lighthouse-mobile-chrome
+npx --yes lighthouse@13.6.0 http://localhost:5173/ --preset=desktop --only-categories=performance,seo,accessibility,best-practices --output=json --output=html --output-path=.cache/lighthouse-desktop-chrome
+```
+
+These commands use an isolated normal Chrome window. Add `--chrome-flags="--headless=new"` for headless checks. Run audits sequentially after the build completes. Preserve results and compare the same browser, machine, throttling and cache settings.
+
+Scores vary with the test environment and hosting. A known [Lighthouse/Chrome headless presentation issue](https://github.com/GoogleChrome/lighthouse/issues/17148) can also delay paint in some runs; a normal Chrome cross-check is diagnostic, not a guarantee of a public PageSpeed score. A Lighthouse SEO score checks technical basics and does not guarantee search rankings.
+
+## Loading behavior
+
+- Existing Pexels travel photos are served as local responsive WebP files; source URLs are recorded in public/images/travel/sources.json.
+- The first scenic image and package thumbnails use responsive AVIF with WebP fallbacks.
+- Fonts are local WOFF2 files; their OFL licenses are in `public/fonts/`.
+- The mobile hero stays static and decorative mobile animations are reduced.
+- Offscreen sections retain their full HTML and hydrate as they approach the viewport. Internal navigation and keyboard/pointer intent also release deferred loading.
+- Booking modals load when opened.
+- TripAdvisor uses a lightweight review link rather than injecting a remote widget.
+- Returning home restores its title, canonical URL, robots directives, and structured data.
+
+Vite's [production deployment guide](https://vite.dev/guide/static-deploy.html) describes the build/preview distinction.

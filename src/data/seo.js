@@ -29,7 +29,8 @@ const organizationSchema = {
   },
   sameAs: [
     site.facebookUrl,
-    site.instagramUrl
+    site.instagramUrl,
+    site.tripAdvisorUrl
   ]
 };
 

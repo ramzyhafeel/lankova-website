@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Phone, Calendar } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { site } from '../../data/site';
 import { createWhatsAppLink, whatsappMessages } from '../../lib/whatsapp';
-import { PlanMyTripModal } from './PlanMyTripModal';
+const PlanMyTripModal = lazy(() => import('./PlanMyTripModal'));
 
 export function MobileConversionBar() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -49,7 +49,11 @@ export function MobileConversionBar() {
         </div>
       </div>
 
-      <PlanMyTripModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+      {modalOpen && (
+        <Suspense fallback={null}>
+          <PlanMyTripModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+        </Suspense>
+      )}
     </>
   );
 }

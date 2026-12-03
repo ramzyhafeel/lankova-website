@@ -37,30 +37,40 @@
   <meta name="twitter:image" content="https://lankova.lk/images/lankova-social-preview.jpeg" />
   <meta name="twitter:image:alt" content="Lankova Travel &amp; Tours | Private Sri Lanka Tours &amp; Driver Transportation" />
 
-  <!-- Google Fonts & TripAdvisor Preconnect -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://static.tacdn.com" crossorigin>
-  <link rel="preconnect" href="https://www.jscache.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <!-- Preload LCP Hero Image -->
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 639px)"
+    href="/hero/optimized/sigiriya-mobile-440.avif"
+    imagesrcset="/hero/optimized/sigiriya-mobile-440.avif 440w, /hero/optimized/sigiriya-mobile-760.avif 760w"
+    imagesizes="100vw" fetchpriority="high" />
+  <link
+    rel="preload"
+    as="image"
+    media="(min-width: 640px)"
+    href="/hero/optimized/sigiriya-scenic-1200.avif"
+    imagesrcset="/hero/optimized/sigiriya-scenic-800.avif 800w, /hero/optimized/sigiriya-scenic-1200.avif 1200w"
+    imagesizes="100vw"
+    type="image/avif"
+    fetchpriority="auto"
+  />
 
-  <!-- TripAdvisor Widget Stylesheet -->
-  <link rel="stylesheet" href="https://static.tacdn.com/css2/build/concat/t4b_widget_self_serve_property-v24057824710a.css" />
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 1024px)"
+    href="/hero/optimized/sigiriya-rock-fortress-240.avif"
+    imagesrcset="/hero/optimized/sigiriya-rock-fortress-240.avif 240w, /hero/optimized/sigiriya-rock-fortress-480.avif 480w"
+    imagesizes="230px" fetchpriority="high" />
+  <!-- Agentic Resource Discovery -->
+  <link rel="ard" href="https://lankova.lk/.well-known/ard.json" />
+
+  <!-- Local variable fonts avoid third-party CSS and connection waterfalls. -->
+  <link rel="preload" href="/fonts/inter-normal-core.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/cormorantgaramond-normal-core.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Favicon & Touch Icons -->
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- JSON-LD Structured Data: Organization, TravelAgency, WebSite -->
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="jsonld-route">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -118,7 +128,7 @@
       <p><strong>Service Area:</strong> Island Wide Service, Sri Lanka</p>
     </div>
   </noscript>
-  <script type="module" src="/src/main.jsx"></script>
+  <script type="module" async src="/src/main.jsx"></script>
 </body>
 
 </html>

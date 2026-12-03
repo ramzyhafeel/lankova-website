@@ -15,7 +15,7 @@ export function SectionHeader({
       className={`max-w-3xl ${isCenter ? 'mx-auto text-center' : 'text-left'} ${className}`}
     >
       {eyebrow && (
-        <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-gold-500 mb-2">
+        <p className={`text-xs sm:text-sm font-bold uppercase tracking-[0.2em] mb-2 ${light ? 'text-gold-300' : 'text-gold-800'}`}>
           {eyebrow}
         </p>
       )}

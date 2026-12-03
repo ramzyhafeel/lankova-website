@@ -521,7 +521,7 @@ export function Gallery() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2 text-xs font-bold text-white hover:bg-[#20ba5a] transition-all whitespace-nowrap shadow-sm"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#117A3B] px-4 py-2 text-xs font-bold text-white hover:bg-[#0E6631] transition-all whitespace-nowrap shadow-sm"
                 >
                   <MessageCircle size={14} />
                   <span>Book This Trip</span>

@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Lankova Travel & Tours",
+    "identifier": "did:web:lankova.lk",
+    "documentationUrl": "https://lankova.lk/llms.txt",
+    "logoUrl": "https://lankova.lk/images/lankova-logo.png"
+  },
+  "entries": []
+}

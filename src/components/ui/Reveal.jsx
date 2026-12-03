@@ -26,7 +26,7 @@ export function Reveal({ children, delay = 0, className = '' }) {
     <div
       ref={domRef}
       className={`transition-all duration-700 ease-out ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+        isVisible ? 'animate-reveal-in' : ''
       } ${className}`}
     >
       {children}

@@ -15,14 +15,22 @@ export function Footer() {
             <Link to="/" className="inline-block" aria-label="Lankova Travel & Tours Homepage">
               {/* Full Brand Logo for standard mobile, tablet and desktop */}
               <img
-                src="/images/lankova-logo.png"
+                src="/images/optimized/lankova-logo.webp"
                 alt="Lankova Travel & Tours - Sri Lanka Tourism Agency"
+                width={144}
+                height={48}
+                loading="lazy"
+                decoding="async"
                 className="h-10 sm:h-11 md:h-12 w-auto object-contain hidden min-[360px]:block"
               />
               {/* Compact Icon only for ultra-narrow screens (< 360px) */}
               <img
-                src="/images/lankova-icon.png"
+                src="/images/optimized/lankova-icon.webp"
                 alt="Lankova Travel & Tours"
+                width={40}
+                height={40}
+                loading="lazy"
+                decoding="async"
                 className="h-10 w-10 object-contain block min-[360px]:hidden rounded-md"
               />
             </Link>

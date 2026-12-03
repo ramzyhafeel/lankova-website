@@ -4,10 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "prestart": "npm run build",
+    "start": "vite preview",
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:build": "node scripts/verify-build.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.1",

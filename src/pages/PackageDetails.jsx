@@ -130,7 +130,7 @@ export function PackageDetails() {
               href={createWhatsAppLink(whatsappMessages.packageInquiry(pkg.name, pkg.days, pkg.transportPrice, pkg.halfBoardPrice))}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#20ba5a] transition-all shadow-sm active:scale-95"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#117A3B] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#0E6631] transition-all shadow-sm active:scale-95"
             >
               <MessageCircle size={15} />
               <span>WhatsApp</span>

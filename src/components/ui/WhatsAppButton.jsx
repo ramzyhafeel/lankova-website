@@ -42,7 +42,7 @@ export function WhatsAppButton() {
       subtitle: 'Instant Chat 24/7',
       url: createWhatsAppLink(whatsappMessages.general),
       icon: <FaWhatsapp size={20} />,
-      bgClass: 'bg-[#25D366] hover:bg-[#20ba5a]',
+      bgClass: 'bg-[#117A3B] hover:bg-[#0E6631]',
       iconBg: 'bg-black/15',
     },
     {
@@ -132,12 +132,12 @@ export function WhatsAppButton() {
         className={`group relative flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer ${
           open
             ? 'bg-forest-950 border-2 border-gold-400 text-gold-400 shadow-[0_8px_25px_rgba(212,171,72,0.35)]'
-            : 'bg-[#25D366] text-white shadow-[0_8px_25px_rgba(37,211,102,0.4)] hover:shadow-[0_12px_32px_rgba(37,211,102,0.55)]'
+            : 'bg-[#117A3B] text-white shadow-[0_8px_25px_rgba(17,122,59,0.4)] hover:shadow-[0_12px_32px_rgba(17,122,59,0.55)]'
         }`}
       >
         {/* Radar ping ring when closed */}
         {!open && (
-          <span className="absolute -inset-1 rounded-full bg-[#25D366]/40 animate-ping pointer-events-none" />
+          <span className="absolute -inset-1 rounded-full bg-[#25D366]/40 pointer-events-none" />
         )}
 
         {open ? (

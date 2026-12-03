@@ -36,8 +36,11 @@ export function MobileMenu({ open, onClose, onOpenPlanModal }) {
           <div className="flex items-center justify-between pb-5 border-b border-forest-800/40">
             <Link to="/" onClick={onClose} className="flex items-center">
               <img
-                src="/images/lankova-logo.png"
+                src="/images/optimized/lankova-logo.webp"
                 alt="Lankova Travel & Tours - Sri Lanka Tourism Agency"
+                width={168}
+                height={56}
+                decoding="async"
                 className="h-13 sm:h-14 w-auto object-contain"
               />
             </Link>

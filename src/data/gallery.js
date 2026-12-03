@@ -158,7 +158,7 @@ export const galleryImages = [
   // --- ICONIC DESTINATIONS & SCENERY ---
   {
     id: 'dest-sigiriya-sunrise',
-    src: 'https://images.pexels.com/photos/34128249/pexels-photo-34128249.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: '/images/travel/pexels-34128249-1200.webp',
     title: 'Sigiriya Rock Fortress at Dawn',
     location: 'Cultural Triangle',
     category: 'Destinations',
@@ -167,7 +167,7 @@ export const galleryImages = [
   },
   {
     id: 'dest-nine-arch-bridge',
-    src: 'https://images.pexels.com/photos/2403209/pexels-photo-2403209.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: '/images/travel/pexels-2403209-1200.webp',
     title: 'Nine Arch Bridge Railway',
     location: 'Ella, Badulla',
     category: 'Destinations',
@@ -176,7 +176,7 @@ export const galleryImages = [
   },
   {
     id: 'dest-nuwara-eliya-tea',
-    src: 'https://images.pexels.com/photos/321570/pexels-photo-321570.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: '/images/travel/pexels-321570-1200.webp',
     title: 'Rolling Tea Terraces of Nuwara Eliya',
     location: 'Nuwara Eliya',
     category: 'Destinations',
@@ -185,7 +185,7 @@ export const galleryImages = [
   },
   {
     id: 'dest-galle-lighthouse',
-    src: 'https://images.pexels.com/photos/38143965/pexels-photo-38143965.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: '/images/travel/pexels-38143965-1200.webp',
     title: 'Galle Fort Historic Lighthouse',
     location: 'Galle, Southern Coast',
     category: 'Destinations',
@@ -194,7 +194,7 @@ export const galleryImages = [
   },
   {
     id: 'dest-ella-valleys',
-    src: 'https://images.pexels.com/photos/18080584/pexels-photo-18080584.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: '/images/travel/pexels-18080584-1200.webp',
     title: 'Ella Gap & Clouded Valleys',
     location: 'Ella, Uva Province',
     category: 'Destinations',
@@ -203,7 +203,7 @@ export const galleryImages = [
   },
   {
     id: 'dest-mirissa-coast',
-    src: 'https://images.pexels.com/photos/35637889/pexels-photo-35637889.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: '/images/travel/pexels-35637889-1200.webp',
     title: 'Coconut Tree Hill & Mirissa Bay',
     location: 'Mirissa, Southern Coast',
     category: 'Beaches',
@@ -212,7 +212,7 @@ export const galleryImages = [
   },
   {
     id: 'dest-unawatuna-sunset',
-    src: 'https://images.pexels.com/photos/319912/pexels-photo-319912.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: '/images/travel/pexels-319912-1200.webp',
     title: 'Golden Sunset at Unawatuna Beach',
     location: 'Unawatuna, Galle',
     category: 'Beaches',
@@ -223,7 +223,7 @@ export const galleryImages = [
   // --- WILDLIFE SAFARIS ---
   {
     id: 'wildlife-elephants-herd',
-    src: 'https://images.pexels.com/photos/322471/pexels-photo-322471.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: '/images/travel/pexels-322471-1200.webp',
     title: 'Wild Elephant Gathering',
     location: 'Minneriya National Park',
     category: 'Wildlife',
@@ -232,7 +232,7 @@ export const galleryImages = [
   },
   {
     id: 'wildlife-lake-elephants',
-    src: 'https://images.pexels.com/photos/31900999/pexels-photo-31900999.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: '/images/travel/pexels-31900999-1200.webp',
     title: 'Elephant Bathing at Lake',
     location: 'Udawalawe National Park',
     category: 'Wildlife',
@@ -243,7 +243,7 @@ export const galleryImages = [
   // --- CULTURE & HERITAGE ---
   {
     id: 'culture-kandy-temple',
-    src: 'https://images.pexels.com/photos/322437/pexels-photo-322437.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: '/images/travel/pexels-322437-1200.webp',
     title: 'Temple of the Sacred Tooth Relic',
     location: 'Kandy, Central Province',
     category: 'Culture',
@@ -252,7 +252,7 @@ export const galleryImages = [
   },
   {
     id: 'culture-dambulla-caves',
-    src: 'https://images.pexels.com/photos/32547985/pexels-photo-32547985.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    src: '/images/travel/pexels-32547985-1200.webp',
     title: 'Dambulla Golden Rock Cave Temples',
     location: 'Dambulla, Cultural Triangle',
     category: 'Culture',

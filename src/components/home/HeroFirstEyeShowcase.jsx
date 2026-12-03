@@ -48,35 +48,39 @@ const showcasePackages = [
     id: '3-days',
     days: '3 Days',
     subtitle: 'Cultural Triangle',
-    image: '/hero/sigiriya-rock-fortress.jpg',
+    image: '/hero/optimized/sigiriya-rock-fortress-480.webp',
+    srcSet: '/hero/optimized/sigiriya-rock-fortress-240.webp 240w, /hero/optimized/sigiriya-rock-fortress-480.webp 480w',
     to: '/packages/3-day-sri-lanka',
   },
   {
     id: '5-days',
     days: '5 Days',
     subtitle: 'Misty Tea Highlands',
-    image: '/hero/ella-nine-arch-bridge.jpg',
+    image: '/hero/optimized/ella-nine-arch-bridge-480.webp',
+    srcSet: '/hero/optimized/ella-nine-arch-bridge-240.webp 240w, /hero/optimized/ella-nine-arch-bridge-480.webp 480w',
     to: '/packages/5-day-sri-lanka',
   },
   {
     id: '7-days',
     days: '7 Days',
     subtitle: 'Coastal Fort & Beaches',
-    image: '/hero/galle-fort-lighthouse.jpg',
+    image: '/hero/optimized/galle-fort-lighthouse-480.webp',
+    srcSet: '/hero/optimized/galle-fort-lighthouse-240.webp 240w, /hero/optimized/galle-fort-lighthouse-480.webp 480w',
     to: '/packages/7-day-sri-lanka',
   },
   {
     id: '14-days',
     days: '14 Days',
     subtitle: 'Grand Island Journey',
-    image: '/hero/kandy-dalada-maligawa.jpg',
+    image: '/hero/optimized/kandy-dalada-maligawa-480.webp',
+    srcSet: '/hero/optimized/kandy-dalada-maligawa-240.webp 240w, /hero/optimized/kandy-dalada-maligawa-480.webp 480w',
     to: '/packages/14-day-sri-lanka',
   },
 ];
 
 export function HeroFirstEyeShowcase() {
   return (
-    <div className="w-full max-w-5xl mx-auto bg-[#fcfaf7] sm:bg-[#fcfaf7]/98 backdrop-blur-md rounded-2xl sm:rounded-3xl p-3 sm:p-5 lg:p-5.5 shadow-[0_20px_50px_-10px_rgba(4,21,15,0.4)] border border-gold-400/30 text-forest-950 transition-all">
+    <div className="w-full max-w-5xl mx-auto bg-[#fcfaf7] rounded-2xl sm:rounded-3xl p-3 sm:p-5 lg:p-5.5 shadow-[0_20px_50px_-10px_rgba(4,21,15,0.4)] border border-gold-400/30 text-forest-950 transition-all">
       {/* SECTION 1: CORE SERVICES */}
       <div className="w-full">
         <div className="flex items-center justify-between mb-1.5 sm:mb-2 px-0.5">
@@ -110,7 +114,7 @@ export function HeroFirstEyeShowcase() {
                   />
                 </div>
 
-                <span className="mt-1 sm:mt-1.5 text-[9px] sm:text-[10.5px] lg:text-xs font-semibold text-forest-950 group-hover:text-forest-800 leading-tight text-center min-h-[26px] sm:min-h-[30px] flex items-center justify-center break-words px-0.5">
+                <span className="mt-1 sm:mt-1.5 text-[9px] sm:text-[10.5px] lg:text-xs font-semibold text-forest-950 group-hover:text-forest-800 leading-tight text-center h-[32px] sm:h-[34px] flex items-center justify-center break-words px-0.5">
                   {service.title}
                 </span>
               </Link>
@@ -136,17 +140,25 @@ export function HeroFirstEyeShowcase() {
 
         {/* 4 Packages Grid (Prominently displayed with dark contrast overlay & gold badges) */}
         <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5 lg:gap-3.5">
-          {showcasePackages.map((pkg) => (
+          {showcasePackages.map((pkg, index) => (
             <Link
               key={pkg.id}
               to={pkg.to}
               className="group relative h-[110px] sm:h-[135px] lg:h-[155px] rounded-xl sm:rounded-2xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 block border border-white/20"
             >
+              <picture>
+                <source type="image/avif" srcSet={pkg.srcSet.replaceAll('.webp', '.avif')} sizes="(min-width: 1024px) 230px, 23vw" />
               <img
                 src={pkg.image}
+                srcSet={pkg.srcSet}
+                sizes="(min-width: 1024px) 230px, 23vw"
                 alt={`Sri Lanka ${pkg.days} Tour - ${pkg.subtitle} with Lankova`}
+                width={480}
+                height={358}
+                decoding={index === 0 ? 'sync' : 'async'}
                 className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
               />
+              </picture>
 
               {/* Multilayer Dark Filmic Overlay for Crisp Readability */}
               <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/60 to-forest-950/15 group-hover:via-forest-950/50 transition-all duration-300" />

@@ -49,10 +49,10 @@ export function ReviewCard({ review }) {
             </div>
 
             {/* Relative date & "New" tag */}
-            <div className="flex items-center gap-1.5 text-[11px] text-forest-950/50">
+            <div className="flex items-center gap-1.5 text-[11px] text-forest-950/70">
               {review.date && <span>{review.date}</span>}
               {review.isNew && (
-                <span className="rounded-full bg-gold-500/15 text-gold-700 border border-gold-400/30 px-1.5 py-0.2 text-[9.5px] font-bold uppercase tracking-wider">
+                <span className="rounded-full bg-gold-500/15 text-gold-800 border border-gold-400/30 px-1.5 py-0.2 text-[9.5px] font-bold uppercase tracking-wider">
                   New
                 </span>
               )}
@@ -72,6 +72,10 @@ export function ReviewCard({ review }) {
                 {review.avatar ? (
                   <img
                     src={review.avatar}
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
                     alt={review.author}
                     className="h-12 w-12 rounded-full object-cover border-2 border-gold-400/50 shadow-xs group-hover/avatar:ring-2 group-hover/avatar:ring-gold-400 transition-all"
                   />
@@ -86,6 +90,10 @@ export function ReviewCard({ review }) {
                 {review.avatar ? (
                   <img
                     src={review.avatar}
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
                     alt={review.author}
                     className="h-12 w-12 rounded-full object-cover border-2 border-gold-400/50 shadow-xs"
                   />
@@ -103,10 +111,10 @@ export function ReviewCard({ review }) {
                   href={review.profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-serif text-sm font-bold text-forest-950 hover:text-gold-600 transition-colors inline-flex items-center gap-1 group/name"
+                  className="font-serif text-sm font-bold text-forest-950 hover:text-gold-800 transition-colors inline-flex items-center gap-1 group/name"
                 >
                   <span className="truncate">{review.author}</span>
-                  <ExternalLink size={11} className="opacity-0 group-hover/name:opacity-100 transition-opacity text-gold-600 shrink-0" />
+                  <ExternalLink size={11} className="opacity-0 group-hover/name:opacity-100 transition-opacity text-gold-800 shrink-0" />
                 </a>
               ) : (
                 <h4 className="font-serif text-sm font-bold text-forest-950 truncate">
@@ -150,7 +158,9 @@ export function ReviewCard({ review }) {
                 <div className="relative h-32 w-full overflow-hidden bg-forest-900/10">
                   <img
                     src={review.photo}
-                    alt={review.photoCaption || 'Guest photo on Google Review'}
+                    loading="lazy"
+                    decoding="async"
+                    alt=""
                     className="h-full w-full object-cover object-center group-hover/photo:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent flex items-end p-2.5">

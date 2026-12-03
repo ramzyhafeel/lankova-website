@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { getSeoForPath, seo } from "../../data/seo";
+import { useEffect, useRef } from "react";
 
 function setMeta(name, content) {
   if (!content) return;
@@ -48,45 +47,66 @@ function setJsonLd(id, json) {
 }
 
 export default function Seo({ path, override }) {
+  const hasNavigated = useRef(false);
+  const initialPath = useRef(path);
+
   useEffect(() => {
-    const metaData = override || getSeoForPath(path);
+    // The first homepage load uses its static head. After navigation, restore
+    // homepage metadata too (including robots after visiting a missing page).
+    if (path !== initialPath.current) hasNavigated.current = true;
+    const staticPath = document.getElementById("root")?.dataset.prerendered;
+    if (!override && !hasNavigated.current && (staticPath === path || path === "/")) {
+      return undefined;
+    }
+    hasNavigated.current = true;
 
-    const title = metaData.title || seo.default.title;
-    const description = metaData.description || seo.default.description;
-    const canonical = metaData.canonical || seo.default.canonical;
-    const robots = metaData.robots || "index, follow";
-    const ogImage = metaData.ogImage || seo.default.ogImage;
+    let cancelled = false;
 
-    // Document title and primary SEO meta
-    document.title = title;
-    setMeta("description", description);
-    setMeta("robots", robots);
-    setCanonical(canonical);
+    import("../../data/seo").then(({ getSeoForPath, seo }) => {
+      if (cancelled) return;
+      const metaData = override || getSeoForPath(path);
 
-    // OpenGraph
-    setPropertyMeta("og:type", "website");
-    setPropertyMeta("og:site_name", "Lankova Travel & Tours");
-    setPropertyMeta("og:locale", "en_US");
-    setPropertyMeta("og:title", title);
-    setPropertyMeta("og:description", description);
-    setPropertyMeta("og:url", canonical);
-    setPropertyMeta("og:image", ogImage);
-    setPropertyMeta("og:image:secure_url", ogImage);
-    setPropertyMeta("og:image:type", "image/jpeg");
-    setPropertyMeta("og:image:width", "1200");
-    setPropertyMeta("og:image:height", "630");
-    setPropertyMeta("og:image:alt", title);
+      const title = metaData.title || seo.default.title;
+      const description = metaData.description || seo.default.description;
+      const canonical = metaData.canonical || seo.default.canonical;
+      const robots = metaData.robots || "index, follow";
+      const ogImage = metaData.ogImage || seo.default.ogImage;
 
-    // Twitter Card
-    setMeta("twitter:card", "summary_large_image");
-    setMeta("twitter:title", title);
-    setMeta("twitter:description", description);
-    setMeta("twitter:image", ogImage);
-    setMeta("twitter:image:alt", title);
+      // Document title and primary SEO meta
+      document.title = title;
+      setMeta("description", description);
+      setMeta("robots", robots);
+      setCanonical(canonical);
 
-    // JSON-LD Structured Data
-    const jsonLd = metaData.jsonLd || seo.default.jsonLd;
-    setJsonLd("jsonld-route", jsonLd);
+      // OpenGraph
+      setPropertyMeta("og:type", "website");
+      setPropertyMeta("og:site_name", "Lankova Travel & Tours");
+      setPropertyMeta("og:locale", "en_US");
+      setPropertyMeta("og:title", title);
+      setPropertyMeta("og:description", description);
+      setPropertyMeta("og:url", canonical);
+      setPropertyMeta("og:image", ogImage);
+      setPropertyMeta("og:image:secure_url", ogImage);
+      setPropertyMeta("og:image:type", "image/jpeg");
+      setPropertyMeta("og:image:width", "1200");
+      setPropertyMeta("og:image:height", "630");
+      setPropertyMeta("og:image:alt", title);
+
+      // Twitter Card
+      setMeta("twitter:card", "summary_large_image");
+      setMeta("twitter:title", title);
+      setMeta("twitter:description", description);
+      setMeta("twitter:image", ogImage);
+      setMeta("twitter:image:alt", title);
+
+      // JSON-LD Structured Data
+      const jsonLd = metaData.jsonLd || seo.default.jsonLd;
+      setJsonLd("jsonld-route", jsonLd);
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [path, override]);
 
   return null;

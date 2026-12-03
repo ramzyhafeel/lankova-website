@@ -2,28 +2,57 @@ import { Link } from 'react-router-dom';
 import { Car, Utensils, Bed, CheckCircle2, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Reveal } from './Reveal';
 
-const transportPricingTiers = [
-  { days: '3 Days', price: 33 },
-  { days: '5 Days', price: 30 },
-  { days: '7 Days', price: 27 },
-  { days: '10 Days', price: 25 },
+const pricingTiers = [
+  { days: '3 Days', transport: 33, halfBoard: 75 },
+  { days: '5 Days', transport: 30, halfBoard: 70 },
+  { days: '7 Days', transport: 27, halfBoard: 68 },
+  { days: '10 Days', transport: 25, halfBoard: 60 },
+  { days: '14 Days', transport: null, halfBoard: 55 },
 ];
 
-const halfBoardPricingTiers = [
-  { days: '3 Days', price: 75 },
-  { days: '5 Days', price: 70 },
-  { days: '7 Days', price: 68 },
-  { days: '10 Days', price: 60 },
-  { days: '14 Days', price: 55 },
-];
+function PricingTable() {
+  return (
+    <section className="mx-auto mb-12 max-w-3xl rounded-3xl border border-forest-800/15 bg-white p-5 text-forest-950 shadow-sm sm:p-8">
+      <h3 className="font-serif text-2xl font-bold sm:text-3xl">Private transport &amp; half board</h3>
+      <p className="mt-2 text-sm leading-relaxed text-forest-950/80">
+        Both options include a private air-conditioned vehicle, a licensed English-speaking chauffeur,
+        fuel, tolls and airport transfers. Half board adds a 3-, 4- or 5-star hotel with breakfast and dinner each day.
+      </p>
+      <table className="mt-5 w-full border-collapse text-left text-sm tabular-nums">
+        <caption className="pb-2 text-left font-semibold text-forest-800">Rates per person in US dollars</caption>
+        <thead className="border-b-2 border-gold-400 bg-ivory-50">
+          <tr>
+            <th scope="col" className="p-2 sm:p-3">Duration</th>
+            <th scope="col" className="p-2 text-right sm:p-3">Transport only</th>
+            <th scope="col" className="p-2 text-right sm:p-3">Half board</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pricingTiers.map(({ days, transport, halfBoard }) => (
+            <tr key={days} className="border-b border-forest-800/10">
+              <th scope="row" className="p-2 font-medium sm:p-3">{days}</th>
+              <td className="p-2 text-right sm:p-3">{transport === null ? 'Not listed' : `$${transport}`}</td>
+              <td className="p-2 text-right font-semibold sm:p-3">${halfBoard}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-4 text-sm font-semibold">
+        <Link to="/transportation" className="text-forest-800 underline underline-offset-4">Explore the fleet</Link>
+        <Link to="/customize-tour" className="rounded-full bg-forest-950 px-4 py-2.5 text-ivory-50 hover:bg-forest-800">Plan a half-board tour</Link>
+      </div>
+    </section>
+  );
+}
 
-export function TravelStylePricing() {
+export function TravelStylePricing({ compact = false }) {
+  if (compact) return <PricingTable />;
   return (
     <div className="mb-12">
       {/* Subsection Heading */}
       <Reveal>
         <div className="text-center mb-8">
-          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-600 block mb-1.5">
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-800 block mb-1.5">
             Transparent Rates Per Person • Direct Local Pricing
           </span>
           <h3 className="font-serif text-2xl sm:text-3xl font-bold text-forest-950">
@@ -43,10 +72,10 @@ export function TravelStylePricing() {
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-forest-900/8 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-forest-900">
-                  <Car size={13} className="text-gold-600" />
+                  <Car size={13} className="text-gold-800" />
                   <span>Transport Only</span>
                 </span>
-                <span className="text-[11px] font-semibold text-forest-950/55">
+                <span className="text-[11px] font-semibold text-forest-950/70">
                   Vehicle &amp; Chauffeur
                 </span>
               </div>
@@ -60,7 +89,7 @@ export function TravelStylePricing() {
 
               {/* Price Tiers Grid */}
               <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
-                {transportPricingTiers.map((item) => (
+                {pricingTiers.filter((item) => item.transport !== null).map((item) => (
                   <div
                     key={item.days}
                     className="rounded-2xl border border-forest-800/10 bg-ivory-50/80 p-3.5 text-center transition-all hover:border-gold-400/50 hover:bg-white hover:shadow-xs"
@@ -70,10 +99,10 @@ export function TravelStylePricing() {
                     </span>
                     <div className="mt-1 flex items-baseline justify-center gap-0.5">
                       <span className="font-serif text-2xl sm:text-3xl font-extrabold text-forest-950">
-                        ${item.price}
+                        ${item.transport}
                       </span>
                     </div>
-                    <span className="text-[10px] font-medium text-forest-950/55 block mt-0.5">
+                    <span className="text-[10px] font-medium text-forest-950/70 block mt-0.5">
                       per person
                     </span>
                   </div>
@@ -88,7 +117,7 @@ export function TravelStylePricing() {
               </span>
               <Link
                 to="/transportation"
-                className="font-bold text-gold-600 hover:text-gold-700 inline-flex items-center gap-1"
+                className="font-bold text-gold-800 hover:text-gold-800 inline-flex items-center gap-1"
               >
                 <span>Fleet Info</span>
                 <ArrowRight size={12} />
@@ -111,8 +140,8 @@ export function TravelStylePricing() {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-400/20 border border-gold-500/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-forest-950">
-                  <Bed size={13} className="text-gold-600" />
-                  <Utensils size={12} className="text-gold-600" />
+                  <Bed size={13} className="text-gold-800" />
+                  <Utensils size={12} className="text-gold-800" />
                   <span>Half Board Package</span>
                 </span>
               </div>
@@ -146,7 +175,7 @@ export function TravelStylePricing() {
 
               {/* 5 Price Tiers Grid */}
               <div className="mt-5 grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
-                {halfBoardPricingTiers.map((item) => (
+                {pricingTiers.map((item) => (
                   <div
                     key={item.days}
                     className="rounded-2xl border-2 border-gold-400/40 bg-forest-950 p-3.5 text-center transition-all hover:border-gold-400 hover:scale-[1.02] shadow-sm"
@@ -156,7 +185,7 @@ export function TravelStylePricing() {
                     </span>
                     <div className="mt-1 flex items-baseline justify-center gap-0.5">
                       <span className="font-serif text-2xl sm:text-3xl font-extrabold text-white">
-                        ${item.price}
+                        ${item.halfBoard}
                       </span>
                     </div>
                     <span className="text-[10px] font-medium text-ivory-100/70 block mt-0.5">
