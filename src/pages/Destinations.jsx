@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, ArrowRight, Compass } from 'lucide-react';
+import { MapPin, ArrowRight, Compass } from '@lankova/icons';
 import { PageHero } from '../components/ui/PageHero';
 import { Reveal } from '../components/ui/Reveal';
 import { destinations, destinationCategories } from '../data/destinations';

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Star, MessageCircle, ArrowRight, ExternalLink, ShieldCheck, PenSquare } from 'lucide-react';
+import { Star, MessageCircle, ArrowRight, ExternalLink, ShieldCheck, PenSquare } from '@lankova/icons';
 import { PageHero } from '../components/ui/PageHero';
 import { ReviewCard, GoogleIcon } from '../components/ui/ReviewCard';
 import { Reveal } from '../components/ui/Reveal';

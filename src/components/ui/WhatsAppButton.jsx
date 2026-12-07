@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { FaWhatsapp, FaFacebookF, FaInstagram } from 'react-icons/fa';
-import { X, MessageCircle, ExternalLink } from 'lucide-react';
+import { FaWhatsapp, FaFacebookF, FaInstagram, X, MessageCircle, ExternalLink } from '@lankova/icons';
 import { site } from '../../data/site';
 import { createWhatsAppLink, whatsappMessages } from '../../lib/whatsapp';
 

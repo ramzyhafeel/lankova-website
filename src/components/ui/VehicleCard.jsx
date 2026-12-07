@@ -1,4 +1,4 @@
-import { Users, Briefcase, Wind, Check, ArrowRight } from 'lucide-react';
+import { Users, Briefcase, Wind, Check, ArrowRight } from '@lankova/icons';
 import { createWhatsAppLink } from '../../lib/whatsapp';
 
 export function VehicleCard({ vehicle, compact = false }) {

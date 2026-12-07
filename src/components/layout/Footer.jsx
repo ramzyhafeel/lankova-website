@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, MapPin, ShieldCheck } from '@lankova/icons';
 import { site, navLinks } from '../../data/site';
 import { createWhatsAppLink, whatsappMessages } from '../../lib/whatsapp';
 import { TripAdvisorBadge } from '../ui/TripAdvisorBadge';

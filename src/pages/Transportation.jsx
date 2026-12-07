@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Plane, ArrowRight, ShieldCheck, Check, Sparkles, Utensils, Bed } from 'lucide-react';
+import { Plane, ArrowRight, ShieldCheck, Check, Sparkles, Utensils, Bed } from '@lankova/icons';
 import { PageHero } from '../components/ui/PageHero';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { VehicleCard } from '../components/ui/VehicleCard';

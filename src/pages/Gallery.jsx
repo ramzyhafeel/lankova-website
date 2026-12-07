@@ -16,7 +16,7 @@ import {
   Compass,
   Heart,
   Share2,
-} from 'lucide-react';
+} from '@lankova/icons';
 import { PageHero } from '../components/ui/PageHero';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Reveal } from '../components/ui/Reveal';

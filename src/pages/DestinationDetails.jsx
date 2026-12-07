@@ -6,7 +6,7 @@ import { site } from "../data/site";
 import PageHero from "../components/ui/PageHero";
 import PackageCard from "../components/ui/PackageCard";
 import { createWhatsAppLink } from "../lib/whatsapp";
-import { MapPin, Compass, ArrowRight, ArrowLeft } from "lucide-react";
+import { MapPin, Compass, ArrowRight, ArrowLeft } from "@lankova/icons";
 
 export default function DestinationDetails() {
   const { slug } = useParams();

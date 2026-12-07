@@ -1,12 +1,16 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
+import { devPages } from './scripts/dev-pages.mjs'
+import { iconBundle } from './scripts/icon-bundle.mjs'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  server: { port: 5174, strictPort: true },
+  server: { port: 5174, strictPort: true, watch: { ignored: ['**/.cache/**', '**/dist/**'] } },
   preview: { port: 5173, strictPort: true },
   plugins: [
+    devPages(),
+    iconBundle(),
     react(),
     tailwindcss(),
   ],

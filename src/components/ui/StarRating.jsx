@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Star } from "@lankova/icons";
 
 export default function StarRating({ value = 5 }) {
   const full = Math.max(0, Math.min(5, value));

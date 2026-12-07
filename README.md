@@ -4,9 +4,13 @@ React 19 + Vite site for Lankova. The production build generates static HTML for
 
 ## Run locally
 
-Run `npm install` once. Then run `npm start` to build and serve the optimized site at **http://localhost:5173/**. Use this URL for Lighthouse. Restart this command after source changes to refresh the preview.
+Run `npm install` once, then choose the command for your workflow.
 
-For editing with hot reload, run `npm run dev` in a separate terminal and open **http://localhost:5174/**. Both servers can run together.
+| Command | URL | Behavior |
+| --- | --- | --- |
+| `npm run dev` | http://localhost:5174/ | Serves rendered HTML and an optimized client. Saving source changes rebuilds the client and reloads the page. |
+| `npm run dev:hmr` | http://localhost:5174/ | Uses React Fast Refresh and individual source modules for debugging. Stop the other 5174 server before switching modes. |
+| `npm start` | http://localhost:5173/ | Builds and serves the deployable static site. Restart after source changes. |
 
 ## Build and check
 

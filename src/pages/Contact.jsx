@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MessageCircle, Mail, Phone, MapPin, ArrowRight, Send, Clock, ShieldCheck } from 'lucide-react';
+import { MessageCircle, Mail, Phone, MapPin, ArrowRight, Send, Clock, ShieldCheck } from '@lankova/icons';
 import { PageHero } from '../components/ui/PageHero';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Reveal } from '../components/ui/Reveal';

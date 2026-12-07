@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, MessageCircle, Calendar, Users, MapPin, Compass, ChevronDown } from 'lucide-react';
+import { X, MessageCircle, Calendar, Users, MapPin, Compass, ChevronDown } from '@lankova/icons';
 import { createWhatsAppLink } from '../../lib/whatsapp';
 
 const TRAVEL_SERVICES = [

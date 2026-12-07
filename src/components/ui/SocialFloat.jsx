@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, Instagram, Facebook, X, Phone, Mail } from "lucide-react";
+import { MessageCircle, Instagram, Facebook, X, Phone, Mail, FaWhatsapp, FaTripadvisor } from "@lankova/icons";
 import { site } from "../../data/site";
-import { FaWhatsapp, FaTripadvisor } from "react-icons/fa";
 
 function useOutsideClick(ref, onOutside) {
   useEffect(() => {

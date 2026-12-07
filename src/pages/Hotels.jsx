@@ -16,7 +16,7 @@ import {
   Compass,
   Award,
   Car,
-} from 'lucide-react';
+} from '@lankova/icons';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { JourneyLine } from '../components/ui/JourneyLine';
 import { Reveal } from '../components/ui/Reveal';

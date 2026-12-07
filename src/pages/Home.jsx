@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Compass, ShieldCheck, Car, Headphones } from 'lucide-react';
+import { Compass, ShieldCheck, Car, Headphones } from '@lankova/icons';
 import { Hero } from '../components/home/Hero';
 
 import { lazyWhenVisible } from '../utils/lazyWhenVisible';

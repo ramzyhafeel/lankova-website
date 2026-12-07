@@ -16,7 +16,7 @@ import {
   Star,
   Users,
   ExternalLink,
-} from 'lucide-react';
+} from '@lankova/icons';
 import { SectionHeader } from '../ui/SectionHeader';
 import { PackageCard } from '../ui/PackageCard';
 import { TravelStylePricing } from '../ui/TravelStylePricing';
@@ -92,6 +92,28 @@ const howItWorksSteps = [
   },
 ];
 
+const mosaicSizes = 'auto, (min-width: 1280px) 284px, (min-width: 1024px) calc(25vw - 36px), (min-width: 640px) calc(50vw - 32px), calc(50vw - 24px)';
+
+function MosaicImage({ base, alt, height = 358 }) {
+  const sources = (format) => [240, 480, 800].map((width) => `${base}-${width}.${format} ${width}w`).join(', ');
+  return (
+    <picture className="block h-full">
+      <source type="image/avif" srcSet={sources('avif')} sizes={mosaicSizes} />
+      <img
+        src={`${base}-480.webp`}
+        srcSet={sources('webp')}
+        sizes={mosaicSizes}
+        width={480}
+        height={height}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+      />
+    </picture>
+  );
+}
+
 export default function HomeBelowFold() {
   const [activeDuration, setActiveDuration] = useState('All');
 
@@ -154,47 +176,30 @@ export default function HomeBelowFold() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4">
                   <div className="overflow-hidden rounded-2xl shadow-md h-56 sm:h-64">
-                    <img
-                      src="/hero/optimized/sigiriya-rock-fortress-480.webp"
-                      srcSet="/hero/optimized/sigiriya-rock-fortress-480.webp 480w, /hero/optimized/sigiriya-rock-fortress-800.webp 800w"
-                      sizes="(min-width: 1024px) 280px, 45vw"
+                    <MosaicImage
+                      base="/hero/optimized/sigiriya-rock-fortress"
                       alt="Sigiriya Rock Fortress UNESCO World Heritage Site in Sri Lanka"
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                     />
                   </div>
                   <div className="overflow-hidden rounded-2xl shadow-md h-40 sm:h-48">
-                    <img
-                      src="/images/optimized/dest-udawalawe.webp"
+                    <MosaicImage
+                      base="/images/optimized/dest-udawalawe"
+                      height={320}
                       alt="Wild elephants on a private Sri Lanka wildlife safari tour with Lankova"
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                     />
                   </div>
                 </div>
                 <div className="space-y-4 pt-8">
                   <div className="overflow-hidden rounded-2xl shadow-md h-40 sm:h-48">
-                    <img
-                      src="/hero/optimized/ella-nine-arch-bridge-480.webp"
-                      srcSet="/hero/optimized/ella-nine-arch-bridge-480.webp 480w, /hero/optimized/ella-nine-arch-bridge-800.webp 800w"
-                      sizes="(min-width: 1024px) 280px, 45vw"
+                    <MosaicImage
+                      base="/hero/optimized/ella-nine-arch-bridge"
                       alt="Nine Arch Bridge in Ella, Sri Lanka with scenic mountain railway"
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                     />
                   </div>
                   <div className="overflow-hidden rounded-2xl shadow-md h-56 sm:h-64">
-                    <img
-                      src="/hero/optimized/galle-fort-lighthouse-480.webp"
-                      srcSet="/hero/optimized/galle-fort-lighthouse-480.webp 480w, /hero/optimized/galle-fort-lighthouse-800.webp 800w"
-                      sizes="(min-width: 1024px) 280px, 45vw"
+                    <MosaicImage
+                      base="/hero/optimized/galle-fort-lighthouse"
                       alt="Historic Galle Fort Lighthouse on the southern coast of Sri Lanka"
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                     />
                   </div>
                 </div>

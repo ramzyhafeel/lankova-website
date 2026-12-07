@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { encodeForm } from "../../utils/netlify";
-import { CheckCircle2, AlertCircle, Send, Loader2 } from "lucide-react";
+import { CheckCircle2, AlertCircle, Send, Loader2 } from "@lankova/icons";
 
 const initialState = {
   "form-name": "contact",

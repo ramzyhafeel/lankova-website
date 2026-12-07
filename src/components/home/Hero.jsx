@@ -6,7 +6,7 @@ import {
   Shield,
   Users,
   Headphones,
-} from 'lucide-react';
+} from '@lankova/icons';
 import { HeroFirstEyeShowcase } from './HeroFirstEyeShowcase';
 import { TripAdvisorBadge } from '../ui/TripAdvisorBadge';
 
@@ -244,7 +244,7 @@ export function Hero() {
           </div>
 
           {/* Signature Quote */}
-          <blockquote className="mt-5 sm:mt-6 font-serif italic text-sm sm:text-base lg:text-lg text-ivory-100/90 max-w-xl mx-auto leading-relaxed">
+          <blockquote className="mt-5 sm:mt-6 hero-quote italic text-sm sm:text-base lg:text-lg text-ivory-100/90 max-w-xl mx-auto leading-relaxed">
             “Your journey is not just transportation. It is your Sri Lankan experience.”
           </blockquote>
 

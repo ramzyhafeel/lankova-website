@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, Compass } from 'lucide-react';
+import { Menu, Compass } from '@lankova/icons';
 import { navLinks } from '../../data/site';
 import { createWhatsAppLink, whatsappMessages } from '../../lib/whatsapp';
 
@@ -57,6 +57,8 @@ export function Navbar() {
               <source media="(max-width: 359.98px)" srcSet="/images/optimized/lankova-icon.webp" width="40" height="40" />
               <img
                 src="/images/optimized/lankova-logo.webp"
+                srcSet="/images/optimized/lankova-logo-156.webp 156w, /images/optimized/lankova-logo-270.webp 270w, /images/optimized/lankova-logo.webp 400w"
+                sizes="(min-width: 1280px) 186px, (min-width: 1024px) 168px, (min-width: 768px) 156px, (min-width: 640px) 144px, (min-width: 380px) 132px, 120px"
                 alt="Lankova Travel & Tours - Sri Lanka Tourism Agency"
                 width={186}
                 height={62}

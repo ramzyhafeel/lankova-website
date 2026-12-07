@@ -1,7 +1,13 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, MapPin, MessageCircle, Car, Sparkles } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, MessageCircle, Car, Sparkles } from '@lankova/icons';
 import { createWhatsAppLink, whatsappMessages } from '../../lib/whatsapp';
 import { getPackagePricing } from '../../data/packages';
+
+const cardPhotos = new Set(
+  Object.keys(import.meta.glob('/public/images/travel/cards/*-720.avif'))
+    .map((path) => path.replace('/public', '').replace(/-720\.avif$/, ''))
+);
+const cardSizes = 'auto, (min-width: 1280px) 384px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 768px) calc((100vw - 80px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)';
 
 export function PackageCard({ pkg, compact = false }) {
   const { transportPrice, halfBoardPrice } =
@@ -30,10 +36,27 @@ export function PackageCard({ pkg, compact = false }) {
   );
 
   if (compact) {
+    const photo = pkg.image.replace('/images/travel/', '/images/travel/cards/').replace(/-\d+\.webp$/, '');
+    const srcSet = (format) => [360, 720, 1080].map((w) => `${photo}-${w}.${format} ${w}w`).join(', ');
     return (
       <article className="card-luxury zoom-card flex h-full flex-col overflow-hidden bg-white text-forest-950">
         <Link to={detailPath} className="block h-44 overflow-hidden bg-forest-950 sm:h-48">
-          {image}
+          {cardPhotos.has(photo) ? (
+            <picture className="block h-full">
+              <source type="image/avif" srcSet={srcSet('avif')} sizes={cardSizes} />
+              <img
+                src={`${photo}-720.webp`}
+                srcSet={srcSet('webp')}
+                sizes={cardSizes}
+                width={720}
+                height={360}
+                loading="lazy"
+                decoding="async"
+                alt={`${pkg.name} - Private Sri Lanka Tour Package with Lankova`}
+                className="zoom-image h-full w-full object-cover object-center"
+              />
+            </picture>
+          ) : image}
         </Link>
         <div className="flex flex-1 flex-col p-5 sm:p-6">
           <p className="text-xs font-bold text-gold-800">{pkg.days} days / {pkg.nights} nights</p>

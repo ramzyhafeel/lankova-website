@@ -12,7 +12,7 @@ import {
   ArrowRight,
   Shield,
   Sparkles,
-} from 'lucide-react';
+} from '@lankova/icons';
 import { getPackage, packages } from '../data/packages';
 import { destinations } from '../data/destinations';
 import { createWhatsAppLink, whatsappMessages } from '../lib/whatsapp';

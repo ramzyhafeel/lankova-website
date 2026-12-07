@@ -1,6 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
-import { Phone, Calendar } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { Phone, Calendar, FaWhatsapp } from '@lankova/icons';
 import { site } from '../../data/site';
 import { createWhatsAppLink, whatsappMessages } from '../../lib/whatsapp';
 const PlanMyTripModal = lazy(() => import('./PlanMyTripModal'));

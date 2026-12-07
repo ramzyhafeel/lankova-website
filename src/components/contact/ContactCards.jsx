@@ -1,6 +1,5 @@
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, FaWhatsapp } from "@lankova/icons";
 import { site } from "../../data/site";
-import { FaWhatsapp } from "react-icons/fa";
 
 export default function ContactCards() {
   const whatsappNumber = String(site.whatsappNumber || "").replace(/\D/g, "");

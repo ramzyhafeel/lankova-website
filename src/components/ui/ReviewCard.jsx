@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Star, ExternalLink, CheckCircle2, Image as ImageIcon } from 'lucide-react';
+import { Star, ExternalLink, CheckCircle2, Image as ImageIcon } from '@lankova/icons';
 
 export function GoogleIcon({ className = "w-4 h-4" }) {
   return (

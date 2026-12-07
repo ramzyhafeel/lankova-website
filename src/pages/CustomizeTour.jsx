@@ -27,7 +27,7 @@ import {
   Globe,
   Navigation,
   ShieldCheck,
-} from 'lucide-react';
+} from '@lankova/icons';
 import { PageHero } from '../components/ui/PageHero';
 import { createWhatsAppLink } from '../lib/whatsapp';
 import { site } from '../data/site';

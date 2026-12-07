@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@lankova/icons";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Accordion({ items = [] }) {

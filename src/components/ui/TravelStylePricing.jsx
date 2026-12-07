@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Car, Utensils, Bed, CheckCircle2, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Car, Utensils, Bed, CheckCircle2, Sparkles, ArrowRight, ShieldCheck } from '@lankova/icons';
 import { Reveal } from './Reveal';
 
 const pricingTiers = [

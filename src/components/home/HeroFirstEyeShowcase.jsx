@@ -8,7 +8,7 @@ import {
   Calendar,
   ChevronRight,
   ArrowRight,
-} from 'lucide-react';
+} from '@lankova/icons';
 
 const showcaseServices = [
   {

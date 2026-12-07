@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Compass, Home, ArrowLeft } from 'lucide-react';
+import { Compass, Home, ArrowLeft } from '@lankova/icons';
 
 export function NotFound() {
   return (

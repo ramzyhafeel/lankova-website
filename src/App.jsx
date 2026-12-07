@@ -4,12 +4,12 @@ import Seo from './components/seo/Seo';
 import { lazyWhenVisible } from './utils/lazyWhenVisible';
 import ScrollToTop from './components/ScrollToTop';
 import Navbar from './components/layout/Navbar';
+import WhatsAppButton from './components/ui/WhatsAppButton';
+import MobileConversionBar from './components/ui/MobileConversionBar';
 
 import Home from './pages/Home';
 
 const Footer = lazyWhenVisible(() => import('./components/layout/Footer'), 'footer');
-const WhatsAppButton = lazy(() => import('./components/ui/WhatsAppButton'));
-const MobileConversionBar = lazy(() => import('./components/ui/MobileConversionBar'));
 
 const Packages = lazy(() => import('./pages/Packages'));
 const PackageDetails = lazy(() => import('./pages/PackageDetails'));
@@ -68,10 +68,8 @@ export default function App() {
         <Suspense fallback={null}>
           <Footer />
         </Suspense>
-        <Suspense fallback={null}>
-          <WhatsAppButton />
-          <MobileConversionBar />
-        </Suspense>
+        <WhatsAppButton />
+        <MobileConversionBar />
       </div>
     </>
   );

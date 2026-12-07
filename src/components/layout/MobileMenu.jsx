@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { X, Phone, Mail, Calendar, ChevronRight } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { X, Phone, Mail, Calendar, ChevronRight, FaWhatsapp } from '@lankova/icons';
 import { navLinks, site } from '../../data/site';
 import { createWhatsAppLink, whatsappMessages } from '../../lib/whatsapp';
 

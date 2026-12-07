@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Shield, Compass, Heart, Award, ArrowRight, CheckCircle2, Car, Users } from 'lucide-react';
+import { Shield, Compass, Heart, Award, ArrowRight, CheckCircle2, Car, Users } from '@lankova/icons';
 import { PageHero } from '../components/ui/PageHero';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Reveal } from '../components/ui/Reveal';
