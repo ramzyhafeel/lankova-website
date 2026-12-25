@@ -46,6 +46,14 @@ export function Navbar() {
           scrolled ? 'navbar-glass-scrolled' : 'navbar-glass-top'
         }`}
       >
+        <div className="header-lights" aria-hidden="true">
+          <svg viewBox="0 0 240 8" preserveAspectRatio="none">
+            <path d="M0 1 Q20 7 40 1 Q60 7 80 1 Q100 7 120 1 Q140 7 160 1 Q180 7 200 1 Q220 7 240 1" fill="none" stroke="#f7d27a80" />
+          </svg>
+          {Array.from({ length: 24 }, (_, i) => (
+            <span key={i} style={{ animationDelay: `-${(i * 0.53) % 3}s` }} />
+          ))}
+        </div>
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8">
           {/* Official Brand Logo */}
           <Link

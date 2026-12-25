@@ -33,6 +33,20 @@ function PageLoader() {
   );
 }
 
+const snowfall = (
+  <div className="christmas-snow" aria-hidden="true">
+    {Array.from({ length: 24 }, (_, i) => (
+      <span key={i} style={{
+        left: `${(i * 37 + 2) % 100}%`,
+        width: `${3 + (i * 7) % 4}px`,
+        animationDuration: `${12 + (i * 5) % 9}s`,
+        animationDelay: `-${(i * 13 % 24) / 24 * (12 + (i * 5) % 9)}s`,
+        '--drift': `${(i * 19) % 65 - 32}px`,
+      }} />
+    ))}
+  </div>
+);
+
 export default function App() {
   const { pathname } = useLocation();
 
@@ -71,6 +85,7 @@ export default function App() {
         <WhatsAppButton />
         <MobileConversionBar />
       </div>
+      {snowfall}
     </>
   );
 }
